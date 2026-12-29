@@ -87,7 +87,8 @@ def save_to_supabase(rows: list[dict], timeout_sec: int = 15) -> None:
         "Prefer": "return=minimal",
     }
     resp = requests.post(endpoint, headers=headers, json=rows, timeout=timeout_sec)
-    resp.raise_for_status()
+    if not resp.ok:
+        raise RuntimeError(f"Supabase error {resp.status_code}: {resp.text}")
 
 
 def run() -> None:
